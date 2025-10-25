@@ -1,0 +1,200 @@
+[
+  {
+    "id": "8661ecc5-6297-49b3-ad2e-4b6849112d60",
+    "type": "learning_assessment",
+    "artifact": {
+      "status": "ok",
+      "knowledge_assessment": {
+        "components": [
+          {
+            "id": "c1",
+            "label": "Algebra basics",
+            "est_hours": 4
+          },
+          {
+            "id": "c2",
+            "label": "Algebra applied",
+            "est_hours": 6,
+            "prereq_ids": [
+              "c1"
+            ]
+          },
+          {
+            "id": "c3",
+            "label": "Algebra synthesis",
+            "est_hours": 8,
+            "prereq_ids": [
+              "c2"
+            ]
+          }
+        ],
+        "hidden_prereqs": [],
+        "complexity": [
+          {
+            "id": "c1",
+            "difficulty": 2
+          },
+          {
+            "id": "c2",
+            "difficulty": 4
+          },
+          {
+            "id": "c3",
+            "difficulty": 6
+          }
+        ]
+      },
+      "skill_tree": {
+        "nodes": [
+          {
+            "id": "c1",
+            "label": "Algebra basics",
+            "est_hours": 4
+          },
+          {
+            "id": "c2",
+            "label": "Algebra applied",
+            "est_hours": 6,
+            "prereq_ids": [
+              "c1"
+            ]
+          },
+          {
+            "id": "c3",
+            "label": "Algebra synthesis",
+            "est_hours": 8,
+            "prereq_ids": [
+              "c2"
+            ]
+          }
+        ],
+        "edges": [
+          {
+            "from": "c1",
+            "to": "c2"
+          },
+          {
+            "from": "c2",
+            "to": "c3"
+          }
+        ]
+      },
+      "meta": {
+        "subject": "Algebra",
+        "learner_id": "test_1",
+        "learning_style": "visual",
+        "time_zone": "UTC"
+      },
+      "timestamp_utc": "2025-10-25T00:30:53.726Z",
+      "council_log": [
+        {
+          "voice": "Strategy",
+          "note": "Auto-generated assessment; requires human review for institutional deployments."
+        }
+      ]
+    },
+    "created_at": "2025-10-25T00:30:53.727Z"
+  },
+  {
+    "id": "eb568246-7eed-4828-9a3c-be5635c941ea",
+    "type": "learning_plan",
+    "artifact": {
+      "status": "ok",
+      "learning_path": {
+        "phase1": {
+          "title": "Foundation",
+          "topics": [
+            {
+              "id": "c1",
+              "label": "Algebra basics",
+              "est_hours": 4
+            }
+          ],
+          "est_weeks": 1
+        },
+        "phase2": {
+          "title": "Integration",
+          "topics": [
+            {
+              "id": "c2",
+              "label": "Algebra applied",
+              "est_hours": 6,
+              "prereq_ids": [
+                "c1"
+              ]
+            }
+          ],
+          "est_weeks": 2
+        },
+        "phase3": {
+          "title": "Mastery",
+          "topics": [
+            {
+              "id": "c3",
+              "label": "Algebra synthesis",
+              "est_hours": 8,
+              "prereq_ids": [
+                "c2"
+              ]
+            }
+          ],
+          "est_weeks": 4
+        }
+      },
+      "schedule": {
+        "weekly_hours": 3,
+        "micro_practices": [
+          {
+            "item_id": "c1",
+            "repetitions": 0,
+            "easiness": 2.5,
+            "interval": 1,
+            "due_utc": "2025-10-26T00:38:54.996Z",
+            "buffer_days": 0,
+            "recovery_instruction": "If you miss two micro-practices, schedule a 20-30 minute recovery session with blocked time.",
+            "est_display": "10/25/2025, 8:38:54 PM"
+          },
+          {
+            "item_id": "c2",
+            "repetitions": 0,
+            "easiness": 2.5,
+            "interval": 1,
+            "due_utc": "2025-10-26T00:38:55.085Z",
+            "buffer_days": 0,
+            "recovery_instruction": "If you miss two micro-practices, schedule a 20-30 minute recovery session with blocked time.",
+            "est_display": "10/25/2025, 8:38:55 PM"
+          },
+          {
+            "item_id": "c3",
+            "repetitions": 0,
+            "easiness": 2.5,
+            "interval": 1,
+            "due_utc": "2025-10-26T00:38:55.085Z",
+            "buffer_days": 0,
+            "recovery_instruction": "If you miss two micro-practices, schedule a 20-30 minute recovery session with blocked time.",
+            "est_display": "10/25/2025, 8:38:55 PM"
+          }
+        ]
+      },
+      "checkpoints": [
+        {
+          "id": "cp1",
+          "task": "Apply foundation",
+          "rubric": "Complete 3 applied tasks"
+        }
+      ],
+      "meta": {
+        "subject": "Algebra",
+        "learner_id": "test_1"
+      },
+      "timestamp_utc": "2025-10-25T00:38:55.085Z",
+      "council_log": [
+        {
+          "voice": "Strategy",
+          "note": "Auto generated learning path; human review recommended for institutional deployments."
+        }
+      ]
+    },
+    "created_at": "2025-10-25T00:38:55.086Z"
+  }
+]

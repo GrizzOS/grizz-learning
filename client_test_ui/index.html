@@ -1,0 +1,58 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Grizz Learning UI</title>
+  <style>
+    body{font-family:Inter,system-ui; padding:24px; background:#f3f4f6}
+    button{margin-right:8px}
+    pre{background:#fff;padding:12px;border-radius:8px; max-height:360px; overflow:auto}
+    .box{margin-top:12px}
+  </style>
+</head>
+<body>
+  <h2>Grizz Learning Quick UI</h2>
+  <label>Subject: <input id="subject" value="Algebra" /></label>
+  <div style="margin-top:8px">
+    <button id="btnAssess">Assess</button>
+    <button id="btnPlan">Plan</button>
+    <button id="btnSim">Simulate</button>
+  </div>
+
+  <div class="box"><h4>Response</h4><pre id="out">No response yet.</pre></div>
+
+  <script>
+    const BASE = 'http://localhost:8081';
+    const out = (t) => document.getElementById('out').innerText = JSON.stringify(t, null, 2);
+
+    document.getElementById('btnAssess').onclick = async () => {
+      const subject = document.getElementById('subject').value;
+      out({status:'loading...'});
+      const r = await fetch(BASE + '/assess', {
+        method:'POST', headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({subject, learner:{id:'ui_test', weekly_hours:3, learning_style:'visual'}})
+      });
+      out(await r.json());
+    };
+
+    document.getElementById('btnPlan').onclick = async () => {
+      const subject = document.getElementById('subject').value;
+      out({status:'loading...'});
+      const r = await fetch(BASE + '/plan', {
+        method:'POST', headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({subject, learner:{id:'ui_test', weekly_hours:3, learning_style:'visual'}})
+      });
+      out(await r.json());
+    };
+
+    document.getElementById('btnSim').onclick = async () => {
+      out({status:'loading...'});
+      const r = await fetch(BASE + '/simulate', {
+        method:'POST', headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({scenario:{persona:{type:'parent',risk:0.5}, weather:0}})
+      });
+      out(await r.json());
+    };
+  </script>
+</body>
+</html>
